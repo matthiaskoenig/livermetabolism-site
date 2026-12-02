@@ -1140,6 +1140,12 @@
     font-style: italic;
   }
 
+  .github-user-total {
+    margin: 0 0 0.6em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
   /* one row per repository with its newest release */
   .release-feed {
     margin: 0 0 2em;

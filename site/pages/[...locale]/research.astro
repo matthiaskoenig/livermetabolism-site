@@ -11,6 +11,7 @@ import StarsChart from '../../components/StarsChart.vue';
 import { repoFullName } from '../../../scripts/lib/repos';
 import { getEditors, getFunding, getPeopleMap, getSoftware, getTags } from '../../lib/data';
 import { loadSnapshot } from '../../lib/github';
+import { loadUserCommits } from '../../lib/githubUser';
 import { activityRows, latestReleases, releaseTimelineRows, starsRows, statsFor } from '../../lib/githubRows';
 import { uiFor } from '../../lib/i18n/catalog';
 import { localeFromParams, localePaths } from '../../lib/i18n/routes';
@@ -29,7 +30,7 @@ const avatarBase = asset('image/people/128/');
 // the chart rows from it. The islands below refetch it in the browser, so the
 // page keeps up with the data branch without a redeploy; a failed read yields
 // an empty snapshot and the GitHub parts simply render empty.
-const snapshot = await loadSnapshot();
+const [snapshot, userCommits] = await Promise.all([loadSnapshot(), loadUserCommits()]);
 const repos = [...new Set(software.map((s) => (s.repository ? repoFullName(s.repository) : null)).filter((r): r is string => r !== null))];
 const releaseRows = latestReleases(snapshot, repos);
 const timelineRows = releaseTimelineRows(snapshot, repos);
@@ -49,6 +50,10 @@ const activity = activityRows(snapshot, repos);
     <h2>{t('nav.activity')}</h2>
     <h3>{t('research.commitActivity')}</h3>
     <CommitActivityChart client:visible data={activity} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.commitActivityChart} locale={locale} />
+    <div id="github-user-commits">
+      <h3>{t('research.userCommits')}</h3>
+      <CommitActivityChart client:visible history={userCommits.months} historyStrings={ui.userCommitChart} fetchedAt={userCommits.fetchedAt} locale={locale} />
+    </div>
     <h3>{t('gh.stars')}</h3>
     <StarsChart client:visible rows={stars} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.starsChart} />
   </section>

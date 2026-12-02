@@ -1,5 +1,5 @@
 /**
- * Thin GitHub REST client for the snapshot fetch: auth headers, JSON parsing
+ * Thin GitHub REST and GraphQL client for the snapshot fetch: auth headers, JSON parsing
  * through Zod, retry with backoff, and the 202 dance of the statistics
  * endpoints. `fetch` and `sleep` are injectable so the tests never touch the
  * network.
@@ -8,6 +8,7 @@
  * token from `gh auth token` locally) is enough.
  */
 import { z } from 'astro/zod';
+import type { UserCommitMonth } from '../../site/lib/githubUserSchema.ts';
 
 export class GitHubHttpError extends Error {
   status: number;
@@ -127,9 +128,14 @@ export class GitHubClient {
   }
 
   /** fetch with a timeout; a thrown network error becomes a GitHubNetworkError. */
-  private async doFetch(url: string): Promise<Response> {
+  private async doFetch(url: string, body?: object): Promise<Response> {
     try {
-      return await this.fetchImpl(url, { method: 'GET', headers: this.headers(), signal: AbortSignal.timeout(TIMEOUT_MS) });
+      return await this.fetchImpl(url, {
+        method: body ? 'POST' : 'GET',
+        headers: { ...this.headers(), ...(body ? { 'content-type': 'application/json' } : {}) },
+        ...(body ? { body: JSON.stringify(body) } : {}),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
     } catch (err) {
       throw new GitHubNetworkError(url, err);
     }
@@ -152,11 +158,11 @@ export class GitHubClient {
     throw last!;
   }
 
-  /** One GET; 404 and any other non-2xx throw, the body is returned unparsed. */
-  private request(path: string): Promise<{ status: number; body: unknown }> {
+  /** One GET or GraphQL POST; non-2xx responses throw and JSON is returned unparsed. */
+  private request(path: string, payload?: object): Promise<{ status: number; body: unknown }> {
     const url = `https://api.github.com${path}`;
     return this.withRetry(async () => {
-      const res = await this.doFetch(url);
+      const res = await this.doFetch(url, payload);
       if (res.status === 404) throw new GitHubNotFoundError(path);
       if (!res.ok) {
         const err = new GitHubHttpError(res.status, path, await res.text());
@@ -229,6 +235,55 @@ export class GitHubClient {
   async participation(fullName: string): Promise<number[] | null> {
     const body = await this.stats(fullName, 'participation', PARTICIPATION_ATTEMPTS);
     return body == null ? null : apiParticipationSchema.parse(body).all;
+  }
+
+  /** GraphQL can report errors with HTTP 200; never interpret those as zero commits. */
+  private async graphql(query: string, login: string): Promise<unknown> {
+    const { body } = await this.request('/graphql', { query, variables: { login } });
+    const response = z.object({ data: z.unknown().optional(), errors: z.array(z.object({ message: z.string() })).optional() }).parse(body);
+    if (response.errors?.length) throw new Error(`GitHub GraphQL: ${response.errors.map((error) => error.message).join('; ')}`);
+    return response.data;
+  }
+
+  /** Includes historical contributions attributed to the account before its creation. */
+  async contributionYears(login: string): Promise<number[]> {
+    const data = await this.graphql('query($login: String!) { user(login: $login) { contributionsCollection { contributionYears } } }', login);
+    return z.object({ user: z.object({ contributionsCollection: z.object({ contributionYears: z.array(z.number().int().min(1970).max(9999)) }) }) })
+      .parse(data).user.contributionsCollection.contributionYears;
+  }
+
+  /** Public commits only, independent of the token's access to private repositories. */
+  async publicCommitMonths(login: string, year: number, now: Date): Promise<UserCommitMonth[]> {
+    const count = year === now.getUTCFullYear() ? now.getUTCMonth() + 1 : 12;
+    const periods = Array.from({ length: count }, (_, month) => {
+      const from = new Date(Date.UTC(year, month, 1)).toISOString();
+      const to = new Date(Math.min(Date.UTC(year, month + 1, 1) - 1, now.getTime())).toISOString();
+      return { key: `month${month + 1}`, month: from.slice(0, 7), from, to };
+    });
+    const fields = periods.map(({ key, from, to }) => `${key}: contributionsCollection(from: "${from}", to: "${to}") {
+      totalRepositoriesWithContributedCommits
+      commitContributionsByRepository(maxRepositories: 100) { repository { isPrivate } contributions { totalCount } }
+    }`).join('\n');
+    const data = await this.graphql(`query($login: String!) { user(login: $login) { ${fields} } }`, login);
+    const monthSchema = z.object({
+      totalRepositoriesWithContributedCommits: z.number().int().nonnegative(),
+      commitContributionsByRepository: z.array(z.object({
+        repository: z.object({ isPrivate: z.boolean() }),
+        contributions: z.object({ totalCount: z.number().int().nonnegative() }),
+      })),
+    });
+    const user = z.object({ user: z.record(z.string(), monthSchema) }).parse(data).user;
+    return periods.map(({ key, month }) => {
+      const result = user[key];
+      if (!result) throw new Error(`GitHub omitted commit history for ${month}`);
+      if (result.totalRepositoriesWithContributedCommits !== result.commitContributionsByRepository.length) {
+        throw new Error(`Incomplete GitHub commit history for ${month}: repository limit reached`);
+      }
+      return {
+        month,
+        total: result.commitContributionsByRepository.reduce((total, entry) => total + (entry.repository.isPrivate ? 0 : entry.contributions.totalCount), 0),
+      };
+    });
   }
 
 }

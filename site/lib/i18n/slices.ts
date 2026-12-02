@@ -131,6 +131,16 @@ export const slices = (t: TFn) => ({
     total: t('chart.total'),
     others: t('chart.others'),
   },
+  userCommitChart: {
+    ariaLabel: t('chart.userCommits'),
+    caption: t('chart.userCommitsCaption'),
+    empty: t('chart.userCommitsEmpty'),
+    total: t('chart.publicCommitsTotal'),
+    count: { one: t('chart.commitOne'), other: t('chart.commitOther') },
+    groupBy: t('chart.groupCommitsBy'),
+    yearly: t('chart.yearly'),
+    monthly: t('chart.monthly'),
+  },
   releaseTimeline: {
     ariaLabel: t('chart.releaseDatesPerRepository'),
     caption: t('chart.releaseTimelineCaption'),
