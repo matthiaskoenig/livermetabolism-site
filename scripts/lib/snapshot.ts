@@ -1,6 +1,6 @@
 /**
- * File handling and the plausibility guard shared by the three daily snapshot
- * writers (`scripts/fetch-github.ts`, `fetch-scholar.ts`, `fetch-citations.ts`).
+ * File handling and the plausibility guard shared by the daily snapshot
+ * writers (`fetch-github.ts`, `fetch-github-user.ts`, `fetch-scholar.ts`, `fetch-citations.ts`).
  *
  * Each writer is given the path of the previous snapshot as its output (the
  * `github-data` worktree in `.github/workflows/github-data.yml`). A source that

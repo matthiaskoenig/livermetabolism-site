@@ -15,6 +15,7 @@
     "e2e": "playwright test",
     "fetch-icons": "bash scripts/fetch-icons.sh",
     "fetch:github": "node scripts/fetch-github.ts",
+    "fetch:github-user": "node scripts/fetch-github-user.ts",
     "fetch:scholar": "node scripts/fetch-scholar.ts",
     "fetch:citations": "node scripts/fetch-citations.ts",
     "graph:thumbs": "node scripts/graph-thumbs.ts",

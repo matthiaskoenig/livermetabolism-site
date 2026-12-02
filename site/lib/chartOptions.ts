@@ -23,6 +23,7 @@ import { DEFAULT_LOCALE, type Locale } from './i18n/locales';
 import { TAG_PALETTE } from './tagGraphics';
 import { STATUS_ORDER, type PublicationYearRows } from './publicationRows';
 import type { HistoryRow, PerYearRow } from './scholarRows';
+import type { UserCommitRow } from './githubUserRows';
 
 export const PALETTE = ['#18bc9c', '#3498db', '#f39c12', '#e74c3c', '#2c3e50', '#8e44ad', '#16a085', '#d35400', '#2980b9', '#7f8c8d', '#c0392b'];
 
@@ -189,6 +190,28 @@ export function commitActivityOption({ weeks, series }: ActivityRows, strings: C
 }
 
 export const ACTIVITY_HEIGHT = 340;
+
+/** Public commits by one account, covering its complete contribution history. */
+export function userCommitsOption(rows: UserCommitRow[], strings: { one: string; other: string }, locale: Locale = DEFAULT_LOCALE) {
+  const number = new Intl.NumberFormat(locale);
+  const date = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const label = (period: string) => period.length === 4 ? period : date.format(new Date(`${period}-01T00:00:00Z`));
+  return {
+    animation: false,
+    tooltip: tooltip((points: { name: string; value: number }[]) => {
+      const point = points[0];
+      return point ? `${label(point.name)}\n${fmt(point.value === 1 ? strings.one : strings.other, { count: number.format(point.value) })}` : '';
+    }, 'axis'),
+    grid: { left: 8, right: 16, top: 8, bottom: rows.length > 24 ? 48 : 8, containLabel: true },
+    xAxis: { type: 'category', data: rows.map((row) => row.period), axisLabel: { ...axisLabel(), hideOverlap: true, formatter: label }, axisTick: { show: false } },
+    yAxis: { type: 'value', minInterval: 1, axisLabel: numberAxisLabel(locale), splitLine: { lineStyle: { color: GRID } } },
+    dataZoom: rows.length > 24 ? [
+      { type: 'slider', xAxisIndex: 0, height: 18, bottom: 0, borderColor: GRID, fillerColor: 'rgba(24,188,156,0.2)', textStyle: axisLabel() },
+      { type: 'inside', xAxisIndex: 0 },
+    ] : [],
+    series: rows.length ? [{ type: 'bar', data: rows.map((row) => row.total), itemStyle: { color: PALETTE[0] }, barMaxWidth: 48 }] : [],
+  };
+}
 
 /* ------------------------------------------------------------------
    Google Scholar charts of the publications page (rows from

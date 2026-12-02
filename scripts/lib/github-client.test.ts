@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { GitHubClient, GitHubHttpError, GitHubNetworkError, GitHubNotFoundError } from './github-client.ts';
 
 type Reply = { status: number; body?: unknown; text?: string; headers?: Record<string, string>; throws?: unknown };
@@ -17,6 +18,61 @@ function stubFetch(replies: Reply[]) {
 }
 
 const noSleep = async () => {};
+
+const userFixture = JSON.parse(readFileSync('tests/fixtures/github/user-commits.json', 'utf8')).data.user;
+const userMonths = () => ({ data: { user: { month1: structuredClone(userFixture.month1), month2: structuredClone(userFixture.month2) } } });
+const historyNow = new Date('2026-02-28T23:59:59Z');
+
+describe('GitHubClient account commit history', () => {
+  it('reads every historical contribution year, including gaps in recent activity', async () => {
+    const { c } = client([{ status: 200, body: { data: { user: { contributionsCollection: userFixture.contributionsCollection } } } }]);
+    const years = await c.contributionYears('matthiaskoenig');
+    expect(years).toContain(2011);
+    expect(years).toContain(2026);
+  });
+
+  it('reads recorded public commit totals and excludes private commits even with a privileged token', async () => {
+    const body = userMonths();
+    body.data.user.month1.commitContributionsByRepository.push({ repository: { isPrivate: true }, contributions: { totalCount: 999 } });
+    body.data.user.month1.totalRepositoriesWithContributedCommits++;
+    const { c } = client([{ status: 200, body }]);
+    await expect(c.publicCommitMonths('matthiaskoenig', 2026, historyNow)).resolves.toEqual([
+      { month: '2026-01', total: 161 }, { month: '2026-02', total: 139 },
+    ]);
+  });
+
+  it('does not silently publish totals when GitHub truncates the repository list', async () => {
+    const body = userMonths();
+    body.data.user.month1.totalRepositoriesWithContributedCommits++;
+    const { c } = client([{ status: 200, body }]);
+    await expect(c.publicCommitMonths('matthiaskoenig', 2026, historyNow)).rejects.toThrow('repository limit reached');
+  });
+
+  it('rejects GraphQL errors returned with HTTP 200', async () => {
+    const { c } = client([{ status: 200, body: { errors: [{ message: 'Resource not accessible by integration' }] } }]);
+    await expect(c.contributionYears('matthiaskoenig')).rejects.toThrow('GitHub GraphQL: Resource not accessible by integration');
+  });
+
+  it('rejects omitted months instead of interpreting them as zero', async () => {
+    const { c } = client([{ status: 200, body: { data: { user: { month1: userFixture.month1 } } } }]);
+    await expect(c.publicCommitMonths('matthiaskoenig', 2026, historyNow)).rejects.toThrow('omitted commit history for 2026-02');
+  });
+
+  it('uses non-overlapping UTC month boundaries and stops the current month at fetch time', async () => {
+    const requests: RequestInit[] = [];
+    const c = new GitHubClient({ token: 't', fetchImpl: (async (_url, init) => {
+      requests.push(init!);
+      return Response.json(userMonths());
+    }) as typeof fetch });
+    await c.publicCommitMonths('matthiaskoenig', 2026, new Date('2026-02-15T12:34:56Z'));
+    const { query, variables } = JSON.parse(String(requests[0]!.body));
+    expect(requests[0]!.method).toBe('POST');
+    expect(variables).toEqual({ login: 'matthiaskoenig' });
+    expect(query).toContain('from: "2026-01-01T00:00:00.000Z", to: "2026-01-31T23:59:59.999Z"');
+    expect(query).toContain('to: "2026-02-15T12:34:56.000Z"');
+    expect(query).not.toContain('month3:');
+  });
+});
 const client = (replies: Reply[]) => {
   const f = stubFetch(replies);
   return { f, c: new GitHubClient({ token: 't', fetchImpl: f.impl, sleep: noSleep }) };

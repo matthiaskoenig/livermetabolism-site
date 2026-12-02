@@ -11,6 +11,7 @@ playwright-report/
 test-results/
 src/cv/results/
 /github.json
+/github-user.json
 /scholar.json
 /citations.json
 
