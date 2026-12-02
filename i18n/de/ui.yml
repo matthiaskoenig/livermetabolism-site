@@ -371,6 +371,33 @@ chart.commitsPerWeek:
 chart.commitActivityCaption:
   sha: 'c7619ac0b85f9b65'
   text: 'Commits pro Woche im letzten Jahr, gestapelt nach Repository.'
+chart.userCommits:
+  sha: 'b35cb2b380a85830'
+  text: 'Öffentliche GitHub-Commits von matthiaskoenig im Zeitverlauf'
+chart.userCommitsCaption:
+  sha: '25cfaff70d4e753c'
+  text: 'Öffentliche Commits in GitHub-Repositories gemäß den Beitragsregeln von GitHub. Das aktuelle Jahr und der aktuelle Monat sind noch unvollständig.'
+chart.userCommitsEmpty:
+  sha: 'f31358a5b80202e8'
+  text: 'Der Commit-Verlauf ist vorübergehend nicht verfügbar.'
+chart.publicCommitsTotal:
+  sha: '01cdfb2717587193'
+  text: 'Öffentliche Commits insgesamt: {count}'
+chart.commitOne:
+  sha: '6cdfed3501c4ec6d'
+  text: '{count} Commit'
+chart.commitOther:
+  sha: 'a8fcbac625b939e0'
+  text: '{count} Commits'
+chart.groupCommitsBy:
+  sha: '30c8b325c65062b7'
+  text: 'Commits gruppieren nach'
+chart.yearly:
+  sha: '6e69b59ed34d42ef'
+  text: 'Jährlich'
+chart.monthly:
+  sha: '9b11f6b707d2a03e'
+  text: 'Monatlich'
 chart.releaseDatesPerRepository:
   sha: 'ca0b4dfb7c5b5405'
   text: Release-Termine pro Repository
@@ -518,6 +545,9 @@ research.releaseHistory:
 research.commitActivity:
   sha: 'e8294fc0a32ab718'
   text: Commit-Aktivität
+research.userCommits:
+  sha: 'd7ecdf4cc4a87648'
+  text: 'Commits von matthiaskoenig'
 research.fundingBefore:
   sha: 'a2b75fbf5edd3e33'
   text: Diese Arbeit wurde gefördert durch die vom BMFTR finanzierte
