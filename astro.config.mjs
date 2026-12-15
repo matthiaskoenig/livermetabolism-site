@@ -20,10 +20,10 @@ const tryGit = () => {
 };
 const commit = (process.env.SITE_COMMIT || process.env.GITHUB_SHA || tryGit()).slice(0, 7);
 
-// SITE/BASE are set by .github/workflows/site.yml for GitHub Pages
-// (https://matthiaskoenig.github.io + /livermetabolism-site/); the
-// defaults serve local development. When the custom domain is attached,
-// the workflow sets SITE=https://livermetabolism.com and BASE=/.
+// SITE/BASE are set by .github/workflows/site.yml for GitHub Pages and by
+// docker-compose-build.yml for the nginx container (both
+// https://livermetabolism.com + /); the defaults serve local development.
+// A non-root BASE (e.g. a project-pages URL) keeps working through url().
 const site = process.env.SITE ?? 'http://localhost:4321';
 const base = process.env.BASE ?? '/';
 

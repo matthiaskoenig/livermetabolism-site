@@ -1,9 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
-// BASE is unset locally ("/") and "/livermetabolism-site/" in CI (see
-// .github/workflows/site.yml); astro preview serves under that prefix.
-// Tests use base-relative paths ('projects/', not '/projects/') so the
-// same specs run in both.
+// BASE is "/" locally and in CI (see .github/workflows/site.yml); astro
+// preview serves under that prefix. Tests use base-relative paths
+// ('projects/', not '/projects/') so the specs also run under a non-root
+// BASE.
 // PREVIEW_PORT is unset in CI (4321, the default of `astro preview`); set it
 // to run the specs against a preview on another port while a dev server holds
 // 4321 (`npx astro preview --background --port 4325`, then

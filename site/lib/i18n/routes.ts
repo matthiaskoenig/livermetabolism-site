@@ -1,8 +1,8 @@
 import { url } from '../url';
 import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from './locales';
 
-// Same derivation as url.ts: "/" locally, "/livermetabolism-site/" on the
-// interim GitHub Pages URL. Stripped of its trailing slash so it can be
+// Same derivation as url.ts: "/" in every current deploy, or a prefix such
+// as "/livermetabolism-site/". Stripped of its trailing slash so it can be
 // sliced off a pathname.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
