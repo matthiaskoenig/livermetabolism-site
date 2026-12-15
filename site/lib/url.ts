@@ -1,6 +1,6 @@
 /**
- * Base-path aware links. import.meta.env.BASE_URL is "/" locally and
- * "/livermetabolism-site/" on the interim GitHub Pages URL (it always ends
+ * Base-path aware links. import.meta.env.BASE_URL is "/" in every current
+ * deploy, but any prefix such as "/livermetabolism-site/" works (it always ends
  * with "/" because astro.config sets trailingSlash: 'always').
  */
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

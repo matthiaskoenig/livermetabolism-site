@@ -44,10 +44,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # interim project-pages URL; switch to SITE=https://livermetabolism.com
-      # and BASE=/ (plus public/CNAME) when the domain is attached
-      SITE: https://matthiaskoenig.github.io
-      BASE: /livermetabolism-site/
+      # GitHub Pages serves the site at the root of the custom domain
+      # (configured in the repository's Pages settings; a CNAME file is
+      # not needed with actions/deploy-pages)
+      SITE: https://livermetabolism.com
+      BASE: /
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
