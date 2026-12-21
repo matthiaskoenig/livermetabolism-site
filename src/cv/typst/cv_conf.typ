@@ -89,7 +89,7 @@
 #let secondary-right-header(body) = {
   set text(
     size: 11pt,
-    weight: "medium",
+    weight: "regular",
   )
   body
 }
