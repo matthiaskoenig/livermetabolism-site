@@ -71,7 +71,7 @@ export interface LlmsInput extends Deploy {
   t: TFn;
   tags: Pick<TagInfo, 'tag' | 'slug' | 'label' | 'short_description' | 'description' | 'vision'>[];
   projects: Pick<Entry<S.ProjectData>, 'id' | 'title' | 'status' | 'tags' | 'abstract' | 'homepage'>[];
-  software: Pick<Entry<S.SoftwareData>, 'id' | 'name' | 'title' | 'description' | 'homepage' | 'repository' | 'tags'>[];
+  software: Pick<Entry<S.SoftwareData>, 'id' | 'name' | 'title' | 'description' | 'homepage' | 'repository' | 'tags' | 'core'>[];
 }
 
 export interface LlmsFullInput extends LlmsInput {
@@ -262,7 +262,7 @@ function fullSections(input: LlmsFullInput, abs: Abs, locale: Locale): string[] 
       input.software.map((s) =>
         entry(
           `${s.name} - ${title(s.title)}`,
-          fields([[t('links.repository'), s.repository], [t('links.homepage'), s.homepage], [t('llms.researchAreas'), areas(s.tags)], [t('llms.url'), abs(`/research/#software/${s.id}`)]]),
+          fields([[t('links.repository'), s.repository], [t('links.homepage'), s.homepage], [t('links.coreLibrary'), s.core.map((c) => `${c.name} (${c.repository})`).join(', ')], [t('llms.researchAreas'), areas(s.tags)], [t('llms.url'), abs(`/research/#software/${s.id}`)]]),
           text(s.description),
         ),
       ),

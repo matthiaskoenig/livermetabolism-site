@@ -53,7 +53,7 @@ const projects: Entry<s.ProjectData>[] = [
 const software: Entry<s.SoftwareData>[] = [
   {
     id: 'sbmlutils', tags: ['Digital Twins'], people: ['ada'], type: 'software', name: 'sbmlutils', title: 'SBML tools',
-    description: 'Utilities for SBML.', image: 'sbmlutils.webp', publications: ['Bob2025_twin'],
+    description: 'Utilities for SBML.', image: 'sbmlutils.webp', core: [{ name: 'sbmlutils-core', repository: 'https://core.example' }], publications: ['Bob2025_twin'],
     homepage: 'https://sbmlutils.example', repository: 'https://github.com/matthiaskoenig/sbmlutils', doi: '10.5281/zenodo.1',
   },
 ];
@@ -304,8 +304,10 @@ describe('detailModel: software', () => {
       image: `${BASE}assets/image/software/sbmlutils.webp`, imageShape: 'logo',
       body: 'Utilities for SBML.', keywords: [], listHref: `${BASE}research/#software-sbmlutils`,
     });
-    expect(model.links.map((l) => l.label)).toEqual(['Homepage', 'Repository', 'DOI']);
-    expect(model.links[2].href).toBe('https://doi.org/10.5281/zenodo.1');
+    expect(model.links.map((l) => l.label)).toEqual(['Homepage', 'Repository', 'sbmlutils-core', 'DOI']);
+    // the core library sits between the repository and the DOI, named after itself
+    expect(model.links[2]).toMatchObject({ label: 'sbmlutils-core', href: 'https://core.example', icon: 'cube' });
+    expect(model.links[3].href).toBe('https://doi.org/10.5281/zenodo.1');
   });
 
   it('shows the GitHub figures of its repository', () => {

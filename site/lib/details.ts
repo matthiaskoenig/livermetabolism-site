@@ -583,6 +583,7 @@ function softwareModel(ctx: DetailContext, id: string): DetailModel {
     links: [
       ...extLink(t('links.homepage'), s.homepage, 'globe'),
       ...extLink(t('links.repository'), s.repository, 'github'),
+      ...s.core.flatMap((c) => extLink(c.name, c.repository, 'cube')),
       ...extLink(t('links.doi'), s.doi ? `https://doi.org/${s.doi}` : null, 'book'),
     ],
     figures: stats

@@ -32,10 +32,15 @@ const releaseTitle = () => (props.stats?.release ? fmt(props.strings.release, { 
       <h3><a class="software-name-link" :href="`#software/${item.id}`" :data-detail="`software:${item.id}`">{{ item.name }}</a></h3>
       <TagList :tags="item.tags" :tag-info="tagInfo" />
       <p><strong>{{ item.title }}</strong><br />{{ item.description }}</p>
+      <p v-if="item.core.length" class="software-core">
+        {{ strings.core }}
+        <template v-for="(c, i) in item.core" :key="c.name"><template v-if="i">, </template><a :href="c.repository" target="_blank" rel="noopener noreferrer">{{ c.name }}</a></template>
+      </p>
       <p v-if="repo" class="software-stats" :data-repo="repo">
         <a class="software-stat" :hidden="!stats?.release" :href="stats?.release?.htmlUrl ?? stats?.htmlUrl ?? item.repository ?? undefined" :title="releaseTitle()" target="_blank" rel="noopener noreferrer"
           ><span data-field="release">{{ stats?.release?.tag ?? '' }}</span></a
         >
+        <span class="software-stat" :hidden="!stats?.release" :title="strings.latestRelease"><time data-field="released" :datetime="stats?.release?.publishedAt">{{ stats?.release ? shortDate(stats.release.publishedAt) : '' }}</time></span>
         <span class="software-stat" :hidden="!stats" :title="strings.stars">★&nbsp;<span data-field="stars">{{ stats?.stars ?? '' }}</span></span>
         <span class="software-stat" :hidden="!stats" :title="strings.issues"><span data-field="issues">{{ stats ? fmt(strings.issuesOpen, { count: stats.openIssues }) : '' }}</span></span>
         <span class="software-stat" :hidden="!stats" :title="strings.lastPush"><span data-field="pushed" :data-iso="stats?.pushedAt">{{ stats ? relativeDate(stats.pushedAt, new Date(), strings.relativeDate) : '' }}</span></span>

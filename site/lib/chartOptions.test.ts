@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { uiFor } from './i18n/catalog';
-import { citationHistoryOption, citationsPerYearOption, commitActivityOption, languageColor, PALETTE, publicationsOption, releaseTimelineOption, starsLanguages, starsOption, TAG_PALETTE } from './chartOptions';
+import { citationHistoryOption, citationsPerYearOption, commitActivityOption, PALETTE, publicationsOption, releaseTimelineOption, TAG_PALETTE } from './chartOptions';
 
 const { t } = uiFor('en');
 const activityStrings = { weekOf: t('chart.weekOf'), total: t('chart.total'), others: t('chart.others') };
@@ -32,25 +32,7 @@ describe('releaseTimelineOption', () => {
 
   it('renders tooltips inside the canvas, never as styled HTML (CSP)', () => {
     expect(releaseTimelineOption(rows).tooltip.renderMode).toBe('richText');
-    expect(starsOption([]).tooltip.renderMode).toBe('richText');
     expect(commitActivityOption({ weeks: [], series: [] }, activityStrings).tooltip.renderMode).toBe('richText');
-  });
-});
-
-describe('starsOption', () => {
-  const rows = [
-    { repo: 'a/one', name: 'one', stars: 5, language: 'Python', url: 'https://github.com/a/one' },
-    { repo: 'b/two', name: 'two', stars: 3, language: 'C++', url: 'https://github.com/b/two' },
-    { repo: 'c/three', name: 'three', stars: 1, language: 'Python', url: 'https://github.com/c/three' },
-  ];
-
-  it('colours a bar by its language, one palette entry per language', () => {
-    const colors = starsOption(rows).series[0]!.data.map((d) => d.itemStyle.color);
-    expect(colors).toEqual([PALETTE[0], PALETTE[1], PALETTE[0]]);
-    // the legend swatches (.chart-swatch-<i> in global.css) follow the same order
-    expect(starsLanguages(rows)).toEqual(['Python', 'C++']);
-    // a language that is not in the list (never happens for real rows) still gets a colour
-    expect(languageColor(starsLanguages(rows), null)).toBe(PALETTE[PALETTE.length - 1]);
   });
 });
 

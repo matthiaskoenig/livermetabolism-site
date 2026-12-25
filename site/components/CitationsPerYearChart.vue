@@ -5,7 +5,7 @@
 // is newer than the one this page was built from).
 import { onMounted, ref } from 'vue';
 import { useChart } from './useChart';
-import { citationsPerYearOption, PER_YEAR_HEIGHT } from '../lib/chartOptions';
+import { citationsPerYearOption } from '../lib/chartOptions';
 import type { UiSlices } from '../lib/i18n/slices';
 import { isScholarFresherThan, loadLiveScholar } from '../lib/scholarLive';
 import { perYearRows, type PerYearRow } from '../lib/scholarRows';
@@ -21,13 +21,15 @@ onMounted(async () => {
 
 const el = useChart(
   () => citationsPerYearOption(rows.value, props.strings.citation, props.locale ?? DEFAULT_LOCALE),
-  () => PER_YEAR_HEIGHT,
+  // square, sized by the stylesheet (.chart-square)
+  () => null,
 );
 </script>
 
 <template>
-  <figure class="scholar-plot">
-    <div ref="el" class="scholar-chart" role="img" :aria-label="strings.ariaLabel"></div>
+  <figure class="chart-cell">
+    <h3 class="chart-title">{{ strings.ariaLabel }}</h3>
+    <div ref="el" class="chart-square" role="img" :aria-label="strings.ariaLabel"></div>
     <figcaption>{{ strings.caption }}</figcaption>
   </figure>
 </template>

@@ -51,6 +51,8 @@ export const slices = (t: TFn) => ({
     license: t('gh.license'),
     release: t('gh.release'),
     releases: t('gh.releases'),
+    latestRelease: t('gh.latestRelease'),
+    core: t('links.coreLibrary'),
     homepage: t('links.projectHomepage'),
     repository: t('links.repositoryHomepage'),
     relativeDate: relativeDateStrings(t),
@@ -102,17 +104,14 @@ export const slices = (t: TFn) => ({
     showInList: t('detail.showInList'),
   },
   publicationsChart: {
+    title: t('pubChart.title'),
+    note: t('pubChart.note'),
     stackBy: t('chart.stackBy'),
     researchArea: t('chart.researchArea'),
     status: t('chart.status'),
     ariaLabel: t('chart.publicationsPerYear'),
     total: t('chart.total'),
     statusLabels: statusLabels(t),
-  },
-  starsChart: {
-    ariaLabel: t('chart.starsPerRepository'),
-    primaryLanguage: t('chart.primaryLanguage'),
-    caption: t('chart.starsCaption'),
   },
   citationHistoryChart: {
     ariaLabel: t('chart.totalCitationsOverTime'),
@@ -125,6 +124,7 @@ export const slices = (t: TFn) => ({
     citation: { one: t('chart.citationOne'), other: t('chart.citationOther') },
   },
   commitActivityChart: {
+    title: t('research.commitActivity'),
     ariaLabel: t('chart.commitsPerWeek'),
     caption: t('chart.commitActivityCaption'),
     weekOf: t('chart.weekOf'),
@@ -132,6 +132,7 @@ export const slices = (t: TFn) => ({
     others: t('chart.others'),
   },
   userCommitChart: {
+    title: t('research.userCommits'),
     ariaLabel: t('chart.userCommits'),
     caption: t('chart.userCommitsCaption'),
     empty: t('chart.userCommitsEmpty'),
@@ -142,12 +143,9 @@ export const slices = (t: TFn) => ({
     monthly: t('chart.monthly'),
   },
   releaseTimeline: {
+    title: t('research.releaseHistory'),
     ariaLabel: t('chart.releaseDatesPerRepository'),
     caption: t('chart.releaseTimelineCaption'),
-  },
-  releaseFeed: {
-    preRelease: t('gh.preRelease'),
-    noReleases: t('gh.noReleases'),
   },
   network: {
     zoomIn: t('network.zoomIn'),

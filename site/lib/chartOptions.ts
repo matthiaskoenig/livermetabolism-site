@@ -16,7 +16,7 @@
  * no 'unsafe-inline' in style-src (see CLAUDE.md), and richText tooltips also
  * cannot turn snapshot text into markup.
  */
-import type { ActivityRows, StarRow, TimelineRow } from './githubRows';
+import type { ActivityRows, TimelineRow } from './githubRows';
 import { monthsFor } from './i18n/dates';
 import { fmt } from './i18n/format';
 import { DEFAULT_LOCALE, type Locale } from './i18n/locales';
@@ -64,6 +64,14 @@ export const tooltip = <T>(formatter: (p: T) => string, trigger: 'item' | 'axis'
 const axisLabel = (c = MUTED) => ({ color: c, fontFamily: FONT, fontSize: 11 });
 
 /**
+ * The repository names of the release history's lanes. The chart is square
+ * and does not grow with the number of repositories, so
+ * every name is forced to show (`interval: 0`, ECharts would otherwise drop
+ * every other one) in a size that still fits a lane of a narrow chart.
+ */
+const repoAxisLabel = () => ({ ...axisLabel(INK), fontSize: 10, interval: 0 });
+
+/**
  * A numeric yAxis's axisLabel, with a locale-appropriate thousands
  * separator. ECharts has no locale awareness of its own: a bare
  * `axisLabel()` on a numeric axis renders whatever `String(value)` gives,
@@ -86,8 +94,8 @@ export function releaseTimelineOption(rows: TimelineRow[]) {
     animation: false,
     tooltip: tooltip((p: { value: [string, number, string] }) => `${names[p.value[1]]} ${p.value[2]}\n${p.value[0].slice(0, 10)}`),
     grid: { left: 8, right: 20, top: 8, bottom: 52, containLabel: true },
-    xAxis: { type: 'time', axisLabel: axisLabel(), splitLine: { lineStyle: { color: GRID } } },
-    yAxis: { type: 'category', data: names, inverse: true, axisLabel: axisLabel(INK), axisTick: { show: false } },
+    xAxis: { type: 'time', axisLabel: { ...axisLabel(), hideOverlap: true }, splitLine: { lineStyle: { color: GRID } } },
+    yAxis: { type: 'category', data: names, inverse: true, axisLabel: repoAxisLabel(), axisTick: { show: false } },
     dataZoom: [
       { type: 'slider', xAxisIndex: 0, height: 18, bottom: 10, borderColor: GRID, fillerColor: 'rgba(24,188,156,0.2)', textStyle: { color: MUTED, fontFamily: FONT } },
       { type: 'inside', xAxisIndex: 0 },
@@ -95,7 +103,7 @@ export function releaseTimelineOption(rows: TimelineRow[]) {
     series: [
       {
         type: 'scatter',
-        symbolSize: 10,
+        symbolSize: 8,
         // [date, lane, tag] — the release URL is derived from the lane (releaseUrl)
         data: rows.flatMap((r, i) => r.points.map((p) => ({ value: [p.date, i, p.tag], itemStyle: { color: color(i) } }))),
         emphasis: { scale: 1.6 },
@@ -103,34 +111,6 @@ export function releaseTimelineOption(rows: TimelineRow[]) {
     ],
   };
 }
-
-export const releaseTimelineHeight = (rows: number) => Math.max(220, rows * 26 + 90);
-
-/** The languages of the stars chart, in legend order. */
-export const starsLanguages = (rows: StarRow[]) => [...new Set(rows.map((r) => r.language ?? 'other'))];
-export const languageColor = (languages: string[], language: string | null) => color(languages.indexOf(language ?? 'other'));
-
-/** Horizontal bars of stars per repository, coloured by primary language. */
-export function starsOption(rows: StarRow[]) {
-  const languages = starsLanguages(rows);
-  return {
-    animation: false,
-    tooltip: tooltip((p: { name: string; value: number; dataIndex: number }) => `${p.name}\n★ ${p.value} · ${rows[p.dataIndex]?.language ?? '—'}`),
-    grid: { left: 8, right: 40, top: 8, bottom: 8, containLabel: true },
-    xAxis: { type: 'value', axisLabel: axisLabel(), splitLine: { lineStyle: { color: GRID } } },
-    yAxis: { type: 'category', data: rows.map((r) => r.name), inverse: true, axisLabel: axisLabel(INK), axisTick: { show: false } },
-    series: [
-      {
-        type: 'bar',
-        data: rows.map((r) => ({ value: r.stars, itemStyle: { color: languageColor(languages, r.language) } })),
-        barCategoryGap: '30%',
-        label: { show: true, position: 'right', color: MUTED, fontFamily: FONT, fontSize: 11 },
-      },
-    ],
-  };
-}
-
-export const starsHeight = (rows: number) => Math.max(180, rows * 26 + 40);
 
 const weekLabel = (week: string) => {
   const d = new Date(week);
@@ -188,8 +168,6 @@ export function commitActivityOption({ weeks, series }: ActivityRows, strings: C
     series: drawn.map((s, i) => ({ name: s.name, type: 'bar', stack: 'commits', data: s.values, itemStyle: { color: color(i) } })),
   };
 }
-
-export const ACTIVITY_HEIGHT = 340;
 
 /** Public commits by one account, covering its complete contribution history. */
 export function userCommitsOption(rows: UserCommitRow[], strings: { one: string; other: string }, locale: Locale = DEFAULT_LOCALE) {
@@ -252,8 +230,6 @@ export function citationsPerYearOption(rows: PerYearRow[], citation: CitationCou
   };
 }
 
-export const PER_YEAR_HEIGHT = 260;
-
 /**
  * Total citations over time, one point per daily snapshot. `symbol` is shown
  * on purpose: the series starts with a single point (the first snapshot), and
@@ -288,8 +264,6 @@ export function citationHistoryOption(rows: HistoryRow[], citation: CitationCoun
     ],
   };
 }
-
-export const HISTORY_HEIGHT = 260;
 
 /* ------------------------------------------------------------------
    Publications over time (rows from `publicationRows.ts`, computed at
@@ -345,7 +319,7 @@ export function publicationsOption(rows: PublicationYearRows, mode: Publications
       type: 'scroll', bottom: 0, itemHeight: 8, itemWidth: 12, textStyle: axisLabel(),
       formatter: (name: string) => tagLabelOf.get(name) ?? name,
     },
-    grid: { left: 8, right: 14, top: 10, bottom: 34, containLabel: true },
+    grid: { left: 8, right: 14, top: 14, bottom: 34, containLabel: true },
     xAxis: {
       type: 'category',
       data: rows.years.map(String),
@@ -359,5 +333,3 @@ export function publicationsOption(rows: PublicationYearRows, mode: Publications
     series,
   };
 }
-
-export const PUBLICATIONS_HEIGHT = 320;

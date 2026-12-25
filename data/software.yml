@@ -12,7 +12,7 @@
     - jan_grzegorzewski
     - mariia_myshkina
     - matthias_koenig
-  homepage: https://alpha.pk-db.com
+  homepage: https://pk-db.com
   repository: https://github.com/matthiaskoenig/pkdb
   doi: 10.1093/nar/gkaa990
   publications:
@@ -26,7 +26,10 @@
   name: 'pkpdutils'
   title: 'PK/PD analysis in python'
   description: 'Developed a Python library for the pharmacokinetic and pharmacodynamic analysis of timecourses and parameters, from non-compartmental analysis and curve fitting to bioequivalence and meta-analysis. Formerly pkdb_analysis, the analysis toolbox of PK-DB.'
-  image: 'pkpdutils.webp'
+  image: 'pkpdutils.svg'
+  core:
+    - name: 'pkpdutils-core'
+      repository: https://github.com/matthiaskoenig/pkpdutils-core
   people:
     - jan_grzegorzewski
     - matthias_koenig
@@ -35,6 +38,23 @@
   doi: 10.5281/zenodo.3997539
   publications:
     - 'Grzegorzewski2020_pkdb'
+
+- id: 'pkpdsim'
+  tags:
+    - 'Pharmacometrics'
+    - 'Digital Twins'
+    - 'Open & FAIR'
+  type: "software"
+  name: 'pkpdsim'
+  title: 'PBPK/PD models in SBML'
+  description: 'Developed a Python library for physiologically based pharmacokinetic and pharmacodynamic (PBPK/PD) models in SBML. A model is defined on a standard physiology of the body, with its substances, routes of administration and organ models on top, and is simulated, fitted and evaluated with sbmlsim, from virtual populations to impaired organ function.'
+  image: 'pkpdsim.svg'
+  people:
+    - matthias_koenig
+  homepage: https://matthiaskoenig.github.io/pkpdsim
+  repository: https://github.com/matthiaskoenig/pkpdsim
+  doi: 10.5281/zenodo.23297325
+  publications:
 
 - id: 'pkpdbib'
   tags:
@@ -59,11 +79,11 @@
   type: "software"
   name: 'sbmlutils'
   title: 'Python utilities for SBML'
-  description: 'Created a versatile Python library to streamline the use of SBML models, providing robust utilities for model handling, analysis, and integration with libSBML. Widely used in reproducible modeling workflows across systems biology.'
-  image: 'sbmlutils.webp'
+  description: 'Created a versatile Python library to streamline the use of SBML models: models are written as Python objects and exported as validated SBML with units, annotations and the comp, fbc, distrib and layout packages, backed by a Rust engine for SBML Level 3. Widely used in reproducible modeling workflows across systems biology.'
+  image: 'sbmlutils.svg'
   people:
     - matthias_koenig
-  homepage: https://github.com/matthiaskoenig/sbmlutils
+  homepage: https://matthiaskoenig.github.io/sbmlutils
   repository: https://github.com/matthiaskoenig/sbmlutils
   doi: 10.5281/zenodo.597149
   publications:
@@ -74,14 +94,17 @@
     - 'Digital Twins'
   type: "software"
   name: 'SBML4Humans'
-  title: 'SBML simulation made easy'
-  description: 'Designed an interactive reporting framework that makes SBML models human-readable and accessible, enabling experts and newcomers to explore model content without technical barriers.'
+  title: 'SBML report for humans'
+  description: 'Designed an interactive report that makes SBML models human-readable and accessible, enabling experts and newcomers to explore the components of a model and the relations between them without technical barriers. Reports are built by a Rust core that also runs in the browser.'
   image: 'sbml4humans.webp'
+  core:
+    - name: 'sbml4humans-core'
+      repository: https://github.com/matthiaskoenig/sbml4humans-core
   people:
     - matthias_koenig
   homepage: https://sbml4humans.de
   repository: https://github.com/matthiaskoenig/sbml4humans
-  doi:
+  doi: 10.5281/zenodo.22827237
   publications:
 
 - id: 'sbmlsim'
@@ -92,13 +115,16 @@
   type: "software"
   name: 'sbmlsim'
   title: 'SBML simulation made easy'
-  description: 'Built a lightweight Python package that simplifies simulations of SBML models on top of libRoadRunner, lowering the entry barrier for model testing and teaching.'
-  image: 'sbmlsim.webp'
+  description: 'Built a Python package that makes the simulation of SBML models easy: timecourses, parameter scans, parameter fitting, uncertainty analysis and complete simulation experiments with units and reports. Models are compiled to WebAssembly and simulated by the Rust engine sbmlsim-core; the export of the differential equations of a model, formerly sbmlode, is included.'
+  image: 'sbmlsim.svg'
+  core:
+    - name: 'sbmlsim-core'
+      repository: https://github.com/matthiaskoenig/sbmlsim-core
   people:
     - matthias_koenig
-  homepage: https://github.com/matthiaskoenig/sbmlsim
+  homepage: https://matthiaskoenig.github.io/sbmlsim
   repository: https://github.com/matthiaskoenig/sbmlsim
-  doi:
+  doi: 10.5281/zenodo.3597770
   publications:
 
 - id: 'sbml2cellml'
@@ -119,20 +145,22 @@
   doi: 10.5281/zenodo.22829187
   publications:
 
-- id: 'sbmlode'
+- id: 'pymetadata'
   tags:
     - 'Open & FAIR'
-    - 'Digital Twins'
   type: "software"
-  name: 'sbmlode'
-  title: 'Ordinary differential equations of SBML models'
-  description: 'Built a Python package that derives the system of ordinary differential equations of an SBML model from its reactions, rules, events and units, and writes it as simulation code for Python, Julia and R, verified against libRoadRunner over the SBML test suite, or as Typst, LaTeX and Markdown documents of the equations. The ODE export of sbmlutils as a package of its own.'
-  image: 'sbmlode.webp'
+  name: 'pymetadata'
+  title: 'Metadata and COMBINE archives in python'
+  description: 'Developed a Python library for working with metadata in the context of the COMBINE standards: annotations of models and data, ontology terms of SBO, KISAO and PBPKO, and reading and writing of COMBINE archives (OMEX), with a Rust core for large archives.'
+  image: 'pymetadata.svg'
+  core:
+    - name: 'pymetadata-core'
+      repository: https://github.com/matthiaskoenig/pymetadata-core
   people:
     - matthias_koenig
-  homepage: https://matthiaskoenig.github.io/sbmlode
-  repository: https://github.com/matthiaskoenig/sbmlode
-  doi: 10.5281/zenodo.23179199
+  homepage: https://matthiaskoenig.github.io/pymetadata
+  repository: https://github.com/matthiaskoenig/pymetadata
+  doi: 10.5281/zenodo.5308801
   publications:
 
 - id: 'cysbml'
@@ -146,7 +174,7 @@
   image: 'cysbml.webp'
   people:
     - matthias_koenig
-  homepage: https://github.com/matthiaskoenig/cy3sbml
+  homepage: https://matthiaskoenig.github.io/cy3sbml
   repository: https://github.com/matthiaskoenig/cy3sbml
   doi: 10.5281/zenodo.597154
   publications:
@@ -164,7 +192,7 @@
     - matthias_koenig
   homepage: https://github.com/matthiaskoenig/brendapy
   repository: https://github.com/matthiaskoenig/brendapy
-  doi:
+  doi: 10.5281/zenodo.3355000
   publications:
 
 - id: 'libsbgnpy'
@@ -174,13 +202,16 @@
   type: "software"
   name: 'libsbgnpy'
   title: 'Python library for SBGN'
-  description: 'Developed a Python library for working with Systems Biology Graphical Notation (SBGN), supporting standardized visualization and integration of pathway information.'
-  image: 'libsbgnpy.webp'
+  description: 'Developed a Python library for working with the Systems Biology Graphical Notation (SBGN), supporting standardized visualization and integration of pathway information. Documents are created, edited, validated and rendered by the Rust core libsbgn-core, which is also available for JavaScript and WebAssembly.'
+  image: 'libsbgnpy.svg'
+  core:
+    - name: 'libsbgn-core'
+      repository: https://crates.io/crates/libsbgn-core
   people:
     - matthias_koenig
-  homepage: https://github.com/matthiaskoenig/libsbgn-python
+  homepage: https://matthiaskoenig.github.io/libsbgnpy
   repository: https://github.com/matthiaskoenig/libsbgn-python
-  doi:
+  doi: 10.5281/zenodo.597155
   publications:
 
 - id: 'roadrunner'
@@ -231,6 +262,23 @@
   doi:
   publications:
 
+- id: 'voxstrata'
+  tags:
+    - 'Digital Twins'
+    - 'Digital Pathology'
+    - 'Open & FAIR'
+  type: "software"
+  name: 'voxstrata'
+  title: 'Spatial PDE-ODE simulator for whole-slide scans'
+  description: 'Developed a high-performance simulator for spatial PDE-ODE systems on tissue: the perfusion of the blood, the transport of substances and an SBML cell model in every element or voxel, on real tissue geometry from whole-slide images and on whole vascular trees. Written in Rust, with finite elements and a voxel engine for CPUs and GPUs.'
+  image: 'voxstrata.svg'
+  people:
+    - matthias_koenig
+  homepage: https://matthiaskoenig.github.io/voxstrata
+  repository: https://github.com/matthiaskoenig/voxstrata
+  doi:
+  publications:
+
 - id: 'visfem'
   tags:
     - 'Digital Twins'
@@ -245,9 +293,9 @@
     - michelle_elias
     - mariia_myshkina
     - matthias_koenig
-  homepage: https://github.com/matthiaskoenig/visfem
+  homepage: https://visfem.de
   repository: https://github.com/matthiaskoenig/visfem
-  doi:
+  doi: 10.5281/zenodo.19220183
   publications:
 
 - id: 'livermetabolism-site'
