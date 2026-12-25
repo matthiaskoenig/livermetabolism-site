@@ -43,7 +43,7 @@ function fixture(over: Partial<LlmsFullInput> = {}): LlmsFullInput {
       { id: 'gone', title: 'Finished project', status: 'old', tags: [], abstract: 'Done.', homepage: null },
     ],
     software: [
-      { id: 'sbmlutils', name: 'sbmlutils', title: 'Python utilities for SBML', description: 'Tools for <a href="https://sbml.org">SBML</a>.', homepage: null, repository: 'https://github.com/matthiaskoenig/sbmlutils', tags: ['Open & FAIR'] },
+      { id: 'sbmlutils', name: 'sbmlutils', title: 'Python utilities for SBML', description: 'Tools for <a href="https://sbml.org">SBML</a>.', homepage: null, repository: 'https://github.com/matthiaskoenig/sbmlutils', tags: ['Open & FAIR'], core: [{ name: 'sbmlutils-core', repository: 'https://example.org/core' }] },
     ],
     funding: [
       { id: 'grant1', title: 'Liver twins', funder: 'Deutsche Forschungsgemeinschaft', funder_short: 'DFG', start: '2024', end: '2027', role: 'Recipient', amount: 895500, personal_amount: 219000, currency: '€', description: 'Funded work.', homepage: null },
@@ -237,6 +237,7 @@ describe('llmsFullTxt', () => {
 
   it('has a section for every other table the site shows', () => {
     expect(section(text, 'Software')).toContain('sbmlutils');
+    expect(section(text, 'Software')).toContain('- Core library: sbmlutils-core (https://example.org/core)');
     expect(section(text, 'Funding')).toContain('Liver twins');
     expect(section(text, 'Editorial roles')).toContain('Journal of Examples');
     expect(section(text, 'Presentations')).toContain('Digital twins talk');

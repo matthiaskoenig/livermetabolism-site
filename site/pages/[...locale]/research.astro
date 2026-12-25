@@ -3,16 +3,14 @@ import Base from '../../layouts/Base.astro';
 import CommitActivityChart from '../../components/CommitActivityChart.vue';
 import EditorCard from '../../components/EditorCard.vue';
 import FundingCard from '../../components/FundingCard.vue';
-import ReleaseFeed from '../../components/ReleaseFeed.vue';
 import ReleaseTimeline from '../../components/ReleaseTimeline.vue';
 import SoftwareCard from '../../components/SoftwareCard.vue';
 import SoftwareLive from '../../components/SoftwareLive.astro';
-import StarsChart from '../../components/StarsChart.vue';
 import { repoFullName } from '../../../scripts/lib/repos';
 import { getEditors, getFunding, getPeopleMap, getSoftware, getTags } from '../../lib/data';
 import { loadSnapshot } from '../../lib/github';
 import { loadUserCommits } from '../../lib/githubUser';
-import { activityRows, latestReleases, releaseTimelineRows, starsRows, statsFor } from '../../lib/githubRows';
+import { activityRows, releaseTimelineRows, statsFor } from '../../lib/githubRows';
 import { uiFor } from '../../lib/i18n/catalog';
 import { localeFromParams, localePaths } from '../../lib/i18n/routes';
 import { slices } from '../../lib/i18n/slices';
@@ -32,30 +30,17 @@ const avatarBase = asset('image/people/128/');
 // an empty snapshot and the GitHub parts simply render empty.
 const [snapshot, userCommits] = await Promise.all([loadSnapshot(), loadUserCommits()]);
 const repos = [...new Set(software.map((s) => (s.repository ? repoFullName(s.repository) : null)).filter((r): r is string => r !== null))];
-const releaseRows = latestReleases(snapshot, repos);
 const timelineRows = releaseTimelineRows(snapshot, repos);
-const stars = starsRows(snapshot, repos);
 const activity = activityRows(snapshot, repos);
 ---
 <Base title={t('nav.research')} sectionid="research" locale={locale} filter>
-  <section id="releases">
-    <h2>{t('nav.releases')}</h2>
-    <h3>{t('research.latestReleases')}</h3>
-    <ReleaseFeed client:visible rows={releaseRows} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.releaseFeed} />
-    <h3>{t('research.releaseHistory')}</h3>
-    <ReleaseTimeline client:visible rows={timelineRows} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.releaseTimeline} />
-  </section>
-
   <section id="activity">
     <h2>{t('nav.activity')}</h2>
-    <h3>{t('research.commitActivity')}</h3>
-    <CommitActivityChart client:visible data={activity} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.commitActivityChart} locale={locale} />
-    <div id="github-user-commits">
-      <h3>{t('research.userCommits')}</h3>
-      <CommitActivityChart client:visible history={userCommits.months} historyStrings={ui.userCommitChart} fetchedAt={userCommits.fetchedAt} locale={locale} />
+    <div class="chart-row">
+      <ReleaseTimeline client:visible rows={timelineRows} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.releaseTimeline} />
+      <CommitActivityChart client:visible data={activity} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.commitActivityChart} locale={locale} />
+      <CommitActivityChart client:visible id="github-user-commits" history={userCommits.months} historyStrings={ui.userCommitChart} fetchedAt={userCommits.fetchedAt} locale={locale} />
     </div>
-    <h3>{t('gh.stars')}</h3>
-    <StarsChart client:visible rows={stars} repos={repos} fetchedAt={snapshot.fetchedAt} strings={ui.starsChart} />
   </section>
 
   <h2 id="software">{t('nav.software')}</h2>

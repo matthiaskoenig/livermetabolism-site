@@ -5,7 +5,7 @@
 // says where the points come from.
 import { computed, onMounted, ref } from 'vue';
 import { useChart } from './useChart';
-import { citationHistoryOption, HISTORY_HEIGHT } from '../lib/chartOptions';
+import { citationHistoryOption } from '../lib/chartOptions';
 import type { UiSlices } from '../lib/i18n/slices';
 import { isScholarFresherThan, loadLiveScholar } from '../lib/scholarLive';
 import { historyNote, historyRows, type HistoryRow } from '../lib/scholarRows';
@@ -22,13 +22,15 @@ onMounted(async () => {
 const note = computed(() => historyNote(rows.value, props.strings.historyNote));
 const el = useChart(
   () => citationHistoryOption(rows.value, props.strings.citation, props.locale ?? DEFAULT_LOCALE),
-  () => HISTORY_HEIGHT,
+  // square, sized by the stylesheet (.chart-square)
+  () => null,
 );
 </script>
 
 <template>
-  <figure class="scholar-plot">
-    <div ref="el" class="scholar-chart" role="img" :aria-label="strings.ariaLabel"></div>
+  <figure class="chart-cell">
+    <h3 class="chart-title">{{ strings.ariaLabel }}</h3>
+    <div ref="el" class="chart-square" role="img" :aria-label="strings.ariaLabel"></div>
     <figcaption>{{ strings.ariaLabel }}<span v-if="note"> ({{ note }})</span>.</figcaption>
   </figure>
 </template>

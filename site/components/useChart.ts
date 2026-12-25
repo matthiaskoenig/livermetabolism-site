@@ -42,8 +42,12 @@ export interface ChartOptions {
  * Renders `option()` into the returned element ref and keeps it in sync:
  * re-renders whenever the reactive data behind `option`/`height` changes,
  * resizes with the container, and disposes on unmount.
+ *
+ * A `height` of `null` leaves the element's height to the stylesheet (the
+ * square charts of the publications page, sized by `aspect-ratio`); the
+ * ResizeObserver then follows whatever CSS makes of it.
  */
-export function useChart(option: () => EChartsCoreOption, height: () => number, onClick?: (params: unknown) => void, { notMerge = true }: ChartOptions = {}): Ref<HTMLDivElement | null> {
+export function useChart(option: () => EChartsCoreOption, height: () => number | null, onClick?: (params: unknown) => void, { notMerge = true }: ChartOptions = {}): Ref<HTMLDivElement | null> {
   const el = ref<HTMLDivElement | null>(null);
   let chart: ECharts | null = null;
   let observer: ResizeObserver | null = null;
@@ -51,7 +55,8 @@ export function useChart(option: () => EChartsCoreOption, height: () => number, 
   onMounted(() => {
     const node = el.value;
     if (!node) return;
-    node.style.height = `${height()}px`;
+    const h = height();
+    if (h !== null) node.style.height = `${h}px`;
     chart = init(node);
     chart.setOption(option());
     if (onClick) chart.on('click', onClick);
@@ -61,7 +66,7 @@ export function useChart(option: () => EChartsCoreOption, height: () => number, 
 
   watch([option, height], ([next, h]) => {
     if (!chart || !el.value) return;
-    el.value.style.height = `${h}px`;
+    if (h !== null) el.value.style.height = `${h}px`;
     chart.resize();
     chart.setOption(next, typeof notMerge === 'function' ? notMerge() : notMerge);
   });

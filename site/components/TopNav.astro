@@ -64,7 +64,6 @@ const active = (...ids: string[]) => (sectionid && ids.includes(sectionid) ? 'ac
         <li class:list={['nav-item', 'dropdown', active('research', 'meetings')]}>
           <a class="nav-link" href={u('/research/')}>{t('nav.research')}</a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href={u('/research/#releases')}>{t('nav.releases')}</a></li>
             <li><a class="dropdown-item" href={u('/research/#activity')}>{t('nav.activity')}</a></li>
             <li><a class="dropdown-item" href={u('/research/#software')}>{t('nav.software')}</a></li>
             <li><a class="dropdown-item" href={u('/research/#funding')}>{t('nav.funding')}</a></li>

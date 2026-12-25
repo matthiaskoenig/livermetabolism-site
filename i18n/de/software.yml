@@ -13,6 +13,13 @@ pkpdutils:
   description:
     sha: 0c81510c684eb654
     text: 'Entwicklung einer Python-Bibliothek für die pharmakokinetische und pharmakodynamische Analyse von Zeitverläufen und Parametern, von nichtkompartimenteller Analyse und Kurvenanpassung bis hin zu Bioäquivalenz und Metaanalyse. Vormals pkdb_analysis, die Analyse-Toolbox von PK-DB.'
+pkpdsim:
+  title:
+    sha: b01878f2da9b1da0
+    text: 'PBPK/PD-Modelle in SBML'
+  description:
+    sha: 3cfd736af605c2a6
+    text: 'Entwicklung einer Python-Bibliothek für physiologiebasierte pharmakokinetische und pharmakodynamische (PBPK/PD) Modelle in SBML. Ein Modell wird auf einer Standardphysiologie des Körpers definiert, auf der seine Substanzen, Applikationswege und Organmodelle aufbauen, und mit sbmlsim simuliert, angepasst und bewertet, von virtuellen Populationen bis zu eingeschränkter Organfunktion.'
 pkpdbib:
   title:
     sha: 82647505c03c1fe1
@@ -25,22 +32,22 @@ sbmlutils:
     sha: 619fa13553eb7552
     text: 'Python-Werkzeuge für SBML'
   description:
-    sha: fc844ae04f7d52ba
-    text: 'Entwicklung einer vielseitigen Python-Bibliothek zur Vereinfachung der Nutzung von SBML-Modellen, mit robusten Werkzeugen für Modellverarbeitung, -analyse und die Integration mit libSBML. Weit verbreitet in reproduzierbaren Modellierungsworkflows der Systembiologie.'
+    sha: ddf6c3e990770fae
+    text: 'Entwicklung einer vielseitigen Python-Bibliothek zur Vereinfachung der Nutzung von SBML-Modellen: Modelle werden als Python-Objekte geschrieben und als validiertes SBML exportiert, mit Einheiten, Annotationen und den Paketen comp, fbc, distrib und layout, gestützt auf eine Rust-Engine für SBML Level 3. Weit verbreitet in reproduzierbaren Modellierungsworkflows der Systembiologie.'
 sbml4humans:
   title:
-    sha: bc47d497cf8649e2
-    text: 'SBML-Simulation leicht gemacht'
+    sha: 55544a82137efdca
+    text: 'SBML-Report für Menschen'
   description:
-    sha: 0f934b97b8374ab0
-    text: 'Entwicklung eines interaktiven Reporting-Frameworks, das SBML-Modelle menschenlesbar und zugänglich macht und es Expertinnen und Experten sowie Einsteigerinnen und Einsteigern ermöglicht, Modellinhalte ohne technische Hürden zu erkunden.'
+    sha: 6cde5cc3e46a3235
+    text: 'Entwicklung eines interaktiven Reports, der SBML-Modelle menschenlesbar und zugänglich macht und es Expertinnen und Experten sowie Einsteigerinnen und Einsteigern ermöglicht, die Komponenten eines Modells und die Beziehungen zwischen ihnen ohne technische Hürden zu erkunden. Die Reports werden von einem Rust-Kern erstellt, der auch im Browser läuft.'
 sbmlsim:
   title:
     sha: bc47d497cf8649e2
     text: 'SBML-Simulation leicht gemacht'
   description:
-    sha: 5095995898798af1
-    text: 'Entwicklung eines schlanken Python-Pakets, das Simulationen von SBML-Modellen auf Basis von libRoadRunner vereinfacht und die Einstiegshürde für Modelltests und Lehre senkt.'
+    sha: d6666380ed6dae1a
+    text: 'Entwicklung eines Python-Pakets, das die Simulation von SBML-Modellen einfach macht: Zeitverläufe, Parameterscans, Parameteranpassung, Unsicherheitsanalyse und vollständige Simulationsexperimente mit Einheiten und Reports. Die Modelle werden nach WebAssembly kompiliert und von der Rust-Engine sbmlsim-core simuliert; der Export der Differentialgleichungen eines Modells, vormals sbmlode, ist enthalten.'
 sbml2cellml:
   title:
     sha: bfd600e18db99102
@@ -48,13 +55,13 @@ sbml2cellml:
   description:
     sha: 9c16adc4d4b19116
     text: 'Entwicklung eines bidirektionalen Konverters zwischen SBML und CellML 2.0, bei dem jede Konvertierung mit libcellml validiert und per Simulation gegen die SBML test suite sowie die kuratierten BioModels geprüft wird. Modelle lassen sich so zwischen den beiden wichtigsten Standards zur Modellbeschreibung austauschen, statt an einen davon gebunden zu sein.'
-sbmlode:
+pymetadata:
   title:
-    sha: 571e84ef414de710
-    text: 'Gewöhnliche Differentialgleichungen von SBML-Modellen'
+    sha: 7633fbc0309fb1da
+    text: 'Metadaten und COMBINE-Archive in Python'
   description:
-    sha: 57b5a0160a01ff67
-    text: 'Entwicklung eines Python-Pakets, das das System gewöhnlicher Differentialgleichungen eines SBML-Modells aus dessen Reaktionen, Regeln, Ereignissen und Einheiten ableitet und es als Simulationscode für Python, Julia und R ausgibt, geprüft gegen libRoadRunner anhand der SBML test suite, oder als Typst-, LaTeX- und Markdown-Dokumente der Gleichungen. Der ODE-Export von sbmlutils als eigenständiges Paket.'
+    sha: 1c76e7a9ee293f84
+    text: 'Entwicklung einer Python-Bibliothek für die Arbeit mit Metadaten im Kontext der COMBINE-Standards: Annotationen von Modellen und Daten, Ontologiebegriffe aus SBO, KISAO und PBPKO sowie das Lesen und Schreiben von COMBINE-Archiven (OMEX), mit einem Rust-Kern für große Archive.'
 cysbml:
   title:
     sha: 09eb6ee52efa4de2
@@ -74,8 +81,8 @@ libsbgnpy:
     sha: fb269df015a43285
     text: 'Python-Bibliothek für SBGN'
   description:
-    sha: ac138cbf85e9a633
-    text: 'Entwicklung einer Python-Bibliothek für die Arbeit mit der Systems Biology Graphical Notation (SBGN), die eine standardisierte Visualisierung und Integration von Pathway-Informationen unterstützt.'
+    sha: 3977f57a55a05031
+    text: 'Entwicklung einer Python-Bibliothek für die Arbeit mit der Systems Biology Graphical Notation (SBGN), die eine standardisierte Visualisierung und Integration von Pathway-Informationen unterstützt. Dokumente werden vom Rust-Kern libsbgn-core erstellt, bearbeitet, validiert und gerendert, der auch für JavaScript und WebAssembly verfügbar ist.'
 roadrunner:
   title:
     sha: 13b6a7b83fab36be
@@ -97,6 +104,13 @@ tellurium:
   description:
     sha: 4607c8d1da25ebad
     text: 'Mitentwicklung von Tellurium, einer Python-basierten Umgebung für die reproduzierbare dynamische Modellierung biologischer Netzwerke. Integration von Standardformaten mit leistungsstarken Simulationsbibliotheken für eine zugängliche und transparente Modellierung.'
+voxstrata:
+  title:
+    sha: 2dff0ee263974469
+    text: 'Räumlicher PDE-ODE-Simulator für Ganzschnittbilder'
+  description:
+    sha: 779d7e80c5319073
+    text: 'Entwicklung eines Hochleistungssimulators für räumliche PDE-ODE-Systeme im Gewebe: die Durchblutung, der Transport von Substanzen und ein SBML-Zellmodell in jedem Element oder Voxel, auf realer Gewebegeometrie aus Ganzschnittbildern und auf ganzen Gefäßbäumen. Geschrieben in Rust, mit finiten Elementen und einer Voxel-Engine für CPUs und GPUs.'
 visfem:
   title:
     sha: cfb4fe1406ca81ec

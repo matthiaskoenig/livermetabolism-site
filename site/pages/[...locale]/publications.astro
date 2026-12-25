@@ -60,16 +60,11 @@ const chartRows = publicationsPerYear(publications, tagInfo);
   <section id="scholar">
     <h2>{t('scholar.citations')}</h2>
     <ScholarStats scholar={scholar} publications={publicationCount} locale={locale} />
-    <div class="scholar-charts">
+    <div class="chart-row">
+      <PublicationsChart client:visible id="publications-chart" rows={chartRows} strings={ui.publicationsChart} locale={locale} />
       <CitationsPerYearChart client:visible rows={perYear} fetchedAt={scholar.fetchedAt} strings={ui.citationsPerYearChart} locale={locale} />
       <CitationHistoryChart client:visible rows={history} fetchedAt={scholar.fetchedAt} strings={ui.citationHistoryChart} locale={locale} />
     </div>
-  </section>
-
-  <section id="publications-chart">
-    <h2>{t('pubChart.title')}</h2>
-    <PublicationsChart client:visible rows={chartRows} strings={ui.publicationsChart} locale={locale} />
-    <p class="chart-note">{t('pubChart.note')}</p>
   </section>
 
   <h2 id="publications">{t('nav.publications')}</h2>

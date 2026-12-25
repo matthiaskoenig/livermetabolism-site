@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { applyStats, DEFAULT_ISSUES_OPEN_TEMPLATE, DEFAULT_RELEASE_TEMPLATE, DEFAULT_RELEASES_LABEL, refreshRelativeDates } from './githubStats';
 import { emptySnapshot } from './githubSchema';
 import type { Snapshot } from './githubSchema';
-import { ENGLISH_RELATIVE_DATE_STRINGS } from './githubRows';
+import { ENGLISH_RELATIVE_DATE_STRINGS, shortDate } from './githubRows';
 import { en } from './i18n/ui.en';
 
 const now = new Date('2026-09-12T00:00:00Z');
@@ -36,6 +36,7 @@ const snapshot: Snapshot = {
 const markup = `
   <p class="software-stats" data-repo="matthiaskoenig/sbmlutils">
     <a class="software-stat" href="https://github.com/x"><span data-field="release">0.9.0</span></a>
+    <span class="software-stat"><time data-field="released" datetime="2026-01-01T00:00:00Z">1 Jan 2026</time></span>
     <span class="software-stat"><span data-field="stars">1</span></span>
     <span class="software-stat"><span data-field="issues">0 open</span></span>
     <span class="software-stat"><span data-field="pushed" data-iso="2026-09-11T00:00:00Z">yesterday</span></span>
@@ -61,6 +62,10 @@ describe('applyStats', () => {
     const line = el('.software-stats[data-repo="matthiaskoenig/sbmlutils"]');
     expect(line.querySelector('[data-field="release"]')!.textContent).toBe('0.10.2');
     expect(line.querySelector('a')!.getAttribute('href')).toBe('https://github.com/matthiaskoenig/sbmlutils/releases/tag/0.10.2');
+    // the date of that release, absolute, with the timestamp on the time element
+    const released = line.querySelector<HTMLTimeElement>('[data-field="released"]')!;
+    expect(released.textContent).toBe(shortDate('2026-09-08T20:30:07Z'));
+    expect(released.dateTime).toBe('2026-09-08T20:30:07Z');
     expect(line.querySelector('[data-field="stars"]')!.textContent).toBe('41');
     expect(line.querySelector('[data-field="issues"]')!.textContent).toBe('3 open');
     expect(line.querySelector('[data-field="pushed"]')!.textContent).toBe('4 days ago');

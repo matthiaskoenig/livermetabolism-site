@@ -10,7 +10,7 @@
 // the other way round).
 import { ref } from 'vue';
 import { useChart } from './useChart';
-import { publicationsOption, PUBLICATIONS_HEIGHT, type PublicationsMode } from '../lib/chartOptions';
+import { publicationsOption, type PublicationsMode } from '../lib/chartOptions';
 import type { UiSlices } from '../lib/i18n/slices';
 import { DEFAULT_LOCALE, type Locale } from '../lib/i18n/locales';
 import type { PublicationYearRows } from '../lib/publicationRows';
@@ -61,17 +61,24 @@ function onClick(params: unknown): void {
 
 const el = useChart(
   () => publicationsOption(props.rows, mode.value, { total: props.strings.total, status: props.strings.statusLabels }, props.locale ?? DEFAULT_LOCALE),
-  () => PUBLICATIONS_HEIGHT,
+  // square, sized by the stylesheet (.chart-square)
+  () => null,
   onClick,
 );
 </script>
 
 <template>
-  <figure class="publications-plot">
-    <div class="chart-modes" role="group" :aria-label="strings.stackBy">
-      <button type="button" class="chart-mode-btn" :class="{ active: mode === 'tag' }" :aria-pressed="mode === 'tag'" @click="mode = 'tag'">{{ strings.researchArea }}</button>
-      <button type="button" class="chart-mode-btn" :class="{ active: mode === 'status' }" :aria-pressed="mode === 'status'" @click="mode = 'status'">{{ strings.status }}</button>
-    </div>
-    <div ref="el" class="publications-chart" role="img" :aria-label="strings.ariaLabel"></div>
+  <!-- the switch sits under the chart, next to the legend it changes, so the
+       three charts of the row start at the same height -->
+  <figure class="chart-cell">
+    <h3 class="chart-title">{{ strings.title }}</h3>
+    <div ref="el" class="publications-chart chart-square" role="img" :aria-label="strings.ariaLabel"></div>
+    <figcaption>
+      <div class="chart-modes" role="group" :aria-label="strings.stackBy">
+        <button type="button" class="chart-mode-btn" :class="{ active: mode === 'tag' }" :aria-pressed="mode === 'tag'" @click="mode = 'tag'">{{ strings.researchArea }}</button>
+        <button type="button" class="chart-mode-btn" :class="{ active: mode === 'status' }" :aria-pressed="mode === 'status'" @click="mode = 'status'">{{ strings.status }}</button>
+      </div>
+      {{ strings.note }}
+    </figcaption>
   </figure>
 </template>

@@ -109,9 +109,12 @@ export const projectSchema = z.object({
   image_title: optStr, abstract: reqStr,
 }).strict();
 
+/** The engine a software package is built on, published on its own (`sbmlsim-core` for `sbmlsim`). */
+export const coreLibrarySchema = z.object({ name: reqStr, repository: reqStr }).strict();
+
 export const softwareSchema = z.object({
   id, order: z.number().default(0), tags: strList, people: strList, type: SoftwareType, name: reqStr, title: reqStr,
-  description: reqStr, image: optStr, publications: strList, homepage: optStr, repository: optStr, doi: optStr,
+  description: reqStr, image: optStr, core: z.array(coreLibrarySchema).default([]), publications: strList, homepage: optStr, repository: optStr, doi: optStr,
 }).strict();
 
 export const editorSchema = z.object({

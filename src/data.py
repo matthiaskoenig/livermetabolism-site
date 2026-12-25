@@ -253,6 +253,14 @@ class Project(Taggable, PeopleLinked):
     _images_list = field_validator("images", mode="before")(_as_list)
 
 
+class CoreLibrary(StrictModel):
+    """The engine a software package is built on, published on its own
+    (``sbmlsim-core`` for ``sbmlsim``): shown as a link in the package's card."""
+
+    name: str
+    repository: str
+
+
 class Software(Taggable, PeopleLinked):
     id: str
     type: SoftwareType
@@ -260,6 +268,7 @@ class Software(Taggable, PeopleLinked):
     title: str
     description: str
     image: str | None = None
+    core: list[CoreLibrary] = list_field()
     publications: list[str] = list_field()
     homepage: str | None = None
     repository: str | None = None

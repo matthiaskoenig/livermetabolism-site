@@ -65,9 +65,6 @@ nav.openPositions:
 nav.alumni:
   sha: 'd10ccefc6d3a23b2'
   text: Ehemalige
-nav.releases:
-  sha: '1a6f7cae06cc1fc9'
-  text: Releases
 nav.activity:
   sha: '38da1505ca837328'
   text: Aktivität
@@ -239,12 +236,6 @@ gh.release:
 gh.releases:
   sha: '1a6f7cae06cc1fc9'
   text: Releases
-gh.preRelease:
-  sha: 'edb240e72ac9293b'
-  text: Vorabversion
-gh.noReleases:
-  sha: 'ad4c68a235b5ee3b'
-  text: Keine Releases in den letzten zwei Jahren.
 links.pdf:
   sha: '1d393b0081b632c5'
   text: PDF
@@ -263,6 +254,9 @@ links.repository:
 links.repositoryHomepage:
   sha: '24b7ce60eec32b89'
   text: Repository-Homepage
+links.coreLibrary:
+  sha: 'e9424c0ba0f3f5d2'
+  text: Kernbibliothek
 links.eventPage:
   sha: '5a3adce002f6651f'
   text: Veranstaltungsseite
@@ -347,15 +341,6 @@ chart.status:
 chart.publicationsPerYear:
   sha: '2194b68d4063d4b3'
   text: Publikationen pro Jahr
-chart.starsPerRepository:
-  sha: 'fa1a22f1ae8e5a26'
-  text: Sterne pro Repository
-chart.primaryLanguage:
-  sha: '50a9d2b09211868a'
-  text: Hauptsprache
-chart.starsCaption:
-  sha: '3370782c4c5f06dd'
-  text: 'Sterne pro Repository, eingefärbt nach Hauptsprache; klicken Sie auf einen Balken, um das Repository zu öffnen.'
 chart.totalCitationsOverTime:
   sha: '1b35a55dbf484579'
   text: Zitationen im Zeitverlauf
@@ -536,9 +521,6 @@ positions.contactBefore:
 meetings.intro:
   sha: '878cb87d04c7d8de'
   text: 'Tagungen, Workshops und Veranstaltungen, die wir organisiert oder ausgerichtet haben.'
-research.latestReleases:
-  sha: 'a8a7d8e3487cd91d'
-  text: Neueste Releases
 research.releaseHistory:
   sha: 'f952fee736ed2287'
   text: Release-Verlauf

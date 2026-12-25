@@ -19,7 +19,7 @@ for (const locale of ['en', 'de']) {
     await expect(yearly).toHaveAttribute('aria-pressed', 'false');
     await yearly.click();
     await expect(yearly).toHaveAttribute('aria-pressed', 'true');
-    // The existing per-repository overview remains a separate chart.
+    // The per-repository overview and the release history remain separate charts.
     await expect(page.locator('#activity .github-chart')).toHaveCount(3);
   });
 }

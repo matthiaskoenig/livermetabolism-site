@@ -27,17 +27,6 @@ export interface RepoStats {
   release: { tag: string; publishedAt: string; htmlUrl: string } | null;
 }
 
-/** One row of the release feed: the newest release of one repository. */
-export interface ReleaseRow {
-  repo: string;
-  name: string;
-  tag: string;
-  publishedAt: string;
-  htmlUrl: string;
-  prerelease: boolean;
-  summary: string;
-}
-
 export interface TimelinePoint { date: string; tag: string }
 /**
  * One lane of the release timeline: every release of one repository. A point
@@ -49,9 +38,6 @@ export interface TimelineRow { repo: string; name: string; htmlUrl: string; poin
 
 /** The URL of one release, from its lane and tag. */
 export const releaseUrl = (row: Pick<TimelineRow, 'htmlUrl'>, tag: string) => `${row.htmlUrl}/releases/tag/${tag}`;
-
-/** One bar of the stars chart. */
-export interface StarRow { repo: string; name: string; stars: number; language: string | null; url: string }
 
 /** Weekly commit counts of one repository, aligned to `ActivityRows.weeks`. */
 export interface ActivitySeries { repo: string; name: string; values: number[] }
@@ -94,29 +80,6 @@ export function statsFor(snapshot: Snapshot, fullName: string): RepoStats | null
 }
 
 /**
- * The newest release of every repository that published one within the last
- * `sinceDays`, newest first.
- */
-export function latestReleases(snapshot: Snapshot, repos: string[], sinceDays = 730, now: Date = new Date()): ReleaseRow[] {
-  const since = new Date(now.getTime() - sinceDays * DAY_MS).toISOString();
-  const rows: ReleaseRow[] = [];
-  for (const repo of known(snapshot, repos)) {
-    const latest = [...(snapshot.releases[repo] ?? [])].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
-    if (!latest || latest.publishedAt < since) continue;
-    rows.push({
-      repo,
-      name: displayName(snapshot, repo),
-      tag: latest.tag,
-      publishedAt: latest.publishedAt,
-      htmlUrl: latest.htmlUrl,
-      prerelease: latest.prerelease,
-      summary: latest.summary,
-    });
-  }
-  return rows.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-}
-
-/**
  * One lane per repository that has releases, its points oldest first; lanes
  * ordered by their most recent release, newest at the top.
  */
@@ -135,15 +98,6 @@ export function releaseTimelineRows(snapshot: Snapshot, repos: string[]): Timeli
     });
   }
   return rows.sort((a, b) => b.points[b.points.length - 1].date.localeCompare(a.points[a.points.length - 1].date));
-}
-
-/** Starred repositories, most stars first; `repo` is the snapshot key (see `statsFor`). */
-export function starsRows(snapshot: Snapshot, repos: string[]): StarRow[] {
-  return known(snapshot, repos)
-    .map((repo) => ({ repo, entry: snapshot.repos[repo]! }))
-    .filter(({ entry }) => entry.stars > 0)
-    .sort((a, b) => b.entry.stars - a.entry.stars || a.repo.localeCompare(b.repo))
-    .map(({ repo, entry }) => ({ repo, name: entry.name, stars: entry.stars, language: entry.language, url: entry.htmlUrl }));
 }
 
 /**

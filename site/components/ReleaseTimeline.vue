@@ -5,7 +5,7 @@
 // newer snapshot is available.
 import { onMounted, ref } from 'vue';
 import { openInNewTab, useChart } from './useChart';
-import { releaseTimelineHeight, releaseTimelineOption } from '../lib/chartOptions';
+import { releaseTimelineOption } from '../lib/chartOptions';
 import { isFresherThan, loadLiveSnapshot } from '../lib/githubLive';
 import { releaseTimelineRows, releaseUrl, type TimelineRow } from '../lib/githubRows';
 import type { UiSlices } from '../lib/i18n/slices';
@@ -20,7 +20,8 @@ onMounted(async () => {
 
 const el = useChart(
   () => releaseTimelineOption(rows.value),
-  () => releaseTimelineHeight(rows.value.length),
+  // square, sized by the stylesheet (.chart-square)
+  () => null,
   (params) => {
     // the point carries [date, lane, tag]; the URL comes from its lane
     const [, lane, tag] = (params as { value: [string, number, string] }).value;
@@ -31,8 +32,9 @@ const el = useChart(
 </script>
 
 <template>
-  <figure class="github-figure">
-    <div ref="el" class="github-chart" role="img" :aria-label="strings.ariaLabel"></div>
+  <figure class="chart-cell">
+    <h3 class="chart-title">{{ strings.title }}</h3>
+    <div ref="el" class="github-chart chart-square" role="img" :aria-label="strings.ariaLabel"></div>
     <figcaption>{{ strings.caption }}</figcaption>
   </figure>
 </template>

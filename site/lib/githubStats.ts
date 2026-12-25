@@ -118,6 +118,10 @@ export function applyStats(snapshot: Snapshot, root: ParentNode = document, now:
       link.title = stats.release ? fmt(releaseTemplate, { tag: stats.release.tag, date: shortDate(stats.release.publishedAt) }) : releasesLabel;
     }
     set(line, 'release', stats.release?.tag ?? null);
+    // the date of that release, absolute like the link's title
+    set(line, 'released', stats.release ? shortDate(stats.release.publishedAt) : null);
+    const released = field(line, 'released')?.text;
+    if (released instanceof HTMLTimeElement) released.dateTime = stats.release?.publishedAt ?? '';
     set(line, 'stars', String(stats.stars));
     set(line, 'issues', fmt(issuesOpenTemplate, { count: stats.openIssues }));
     set(line, 'pushed', relativeDate(stats.pushedAt, now, strings), stats.pushedAt);

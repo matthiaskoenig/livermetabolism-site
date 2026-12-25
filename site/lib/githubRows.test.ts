@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptySnapshot, type Snapshot } from './githubSchema';
-import { ENGLISH_RELATIVE_DATE_STRINGS, activityRows, hasData, latestReleases, relativeDate, releaseTimelineRows, releaseUrl, shortDate, starsRows, statsFor } from './githubRows';
+import { ENGLISH_RELATIVE_DATE_STRINGS, activityRows, hasData, relativeDate, releaseTimelineRows, releaseUrl, shortDate, statsFor } from './githubRows';
 
 const repo = (fullName: string, over: Partial<Snapshot['repos'][string]> = {}): Snapshot['repos'][string] => {
   const [owner, name] = fullName.split('/');
@@ -112,29 +112,6 @@ describe('statsFor', () => {
   });
 });
 
-describe('latestReleases', () => {
-  it('takes the newest release of each repository, newest first', () => {
-    const rows = latestReleases(snapshot, repos, 730, now);
-    expect(rows.map((r) => [r.repo, r.tag])).toEqual([
-      ['matthiaskoenig/sbmlutils', '0.10.2'],
-      ['matthiaskoenig/libsbgn-python', '0.6.1'],
-      ['opencobra/cobrapy', '0.32.1'],
-    ]);
-    expect(rows[0]).toMatchObject({ name: 'sbmlutils', summary: 'Notes for 0.10.2', prerelease: false, htmlUrl: 'https://github.com/x/y/releases/tag/0.10.2' });
-    expect(rows[2].prerelease).toBe(true);
-  });
-
-  it('drops releases older than the window and repositories without releases', () => {
-    expect(latestReleases(snapshot, repos, 365, now).map((r) => r.repo)).toEqual(['matthiaskoenig/sbmlutils', 'matthiaskoenig/libsbgn-python']);
-    expect(latestReleases(emptySnapshot(), repos, 730, now)).toEqual([]);
-  });
-
-  it('ignores repositories that are not in the list and duplicates in it', () => {
-    const rows = latestReleases(snapshot, ['matthiaskoenig/sbmlutils', 'matthiaskoenig/sbmlutils', 'nope/nope'], 730, now);
-    expect(rows.map((r) => r.repo)).toEqual(['matthiaskoenig/sbmlutils']);
-  });
-});
-
 describe('releaseTimelineRows', () => {
   it('lists every release per repository oldest first, rows by most recent release', () => {
     const rows = releaseTimelineRows(snapshot, repos);
@@ -148,20 +125,6 @@ describe('releaseTimelineRows', () => {
     const rows = releaseTimelineRows(snapshot, repos);
     expect(rows[1].htmlUrl).toBe('https://github.com/matthiaskoenig/libsbgnpy');
     expect(releaseUrl(rows[1], '0.6.1')).toBe('https://github.com/matthiaskoenig/libsbgnpy/releases/tag/0.6.1');
-  });
-});
-
-describe('starsRows', () => {
-  it('sorts by stars, keeps only starred repositories', () => {
-    const rows = starsRows(snapshot, repos);
-    expect(rows.map((r) => [r.name, r.stars])).toEqual([
-      ['cobrapy', 586],
-      ['sbmlutils', 41],
-      ['libsbgnpy', 12],
-    ]);
-    // keyed by the snapshot key, linked to where the repository lives now
-    expect(rows[2]).toMatchObject({ repo: 'matthiaskoenig/libsbgn-python', url: 'https://github.com/matthiaskoenig/libsbgnpy' });
-    expect(rows[0]).toMatchObject({ repo: 'opencobra/cobrapy', language: null, url: 'https://github.com/opencobra/cobrapy' });
   });
 });
 

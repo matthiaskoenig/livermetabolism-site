@@ -361,13 +361,10 @@ test('research page renders the live GitHub data: stats lines, release feed, cha
   await expect(renamed.locator('[data-field="stars"]')).toHaveText(/\d/);
   await expect(renamed.locator('a').first()).toHaveAttribute('href', /libsbgnpy\/releases\/tag\//);
 
-  expect(await page.locator('#releases .release-row').count()).toBeGreaterThan(0);
-
   // the charts are client:visible islands: nothing is drawn before each one
-  // scrolls into view, so visit both sections
-  await page.locator('#releases .github-chart').scrollIntoViewIfNeeded();
-  await expect(page.locator('#releases canvas').first()).toBeVisible();
-  await page.locator('#activity').scrollIntoViewIfNeeded();
+  // scrolls into view, so visit the chart row
+  await page.locator('#activity .chart-row').scrollIntoViewIfNeeded();
+  await expect(page.locator('#activity canvas')).toHaveCount(3);
   await expect(page.locator('#activity canvas').first()).toBeVisible();
 
   // no CSP violation from the snapshot fetch or from ECharts (see astro.config.mjs)
@@ -388,7 +385,7 @@ test('publications page renders the live Scholar data: summary strip and charts'
 
   // both charts are client:visible islands: nothing is drawn before the
   // section scrolls into view
-  await page.locator('#scholar .scholar-charts').scrollIntoViewIfNeeded();
+  await page.locator('#scholar .chart-row').scrollIntoViewIfNeeded();
   await expect(page.locator('#scholar canvas').first()).toBeVisible();
 
   // no CSP violation from the snapshot fetch or from ECharts (see astro.config.mjs)
