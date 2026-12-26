@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capitalize, escapeHtml, slugify, stripHtml, tagSlugs, truncateWords } from './text';
+import { capitalize, escapeHtml, removeAll, slugify, stripHtml, tagSlugs, truncateWords } from './text';
 
 describe('tagSlugs', () => {
   // The `data-tags` attribute topicApply.ts sweeps. Slugs, not tag names:
@@ -35,5 +35,11 @@ describe('text helpers (Liquid parity)', () => {
   });
   it('escapeHtml escapes the five characters', () => {
     expect(escapeHtml(`<a href="x">'&'</a>`)).toBe('&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;');
+  });
+});
+
+describe('removeAll', () => {
+  it('removes a match that only forms once another one is gone', () => {
+    expect(removeAll('a<!-<!-- x -->- y -->b', /<!--[\s\S]*?-->/g)).toBe('ab');
   });
 });

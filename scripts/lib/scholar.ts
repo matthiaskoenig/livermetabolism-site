@@ -12,6 +12,7 @@
  * `tests/fixtures/scholar/profile.html` is a recorded copy of the real page.
  */
 import { scholarProfileUrl, type HistoryPoint, type Metric, type Scholar, type YearCount } from '../../site/lib/scholarSchema.ts';
+import { stripHtml } from '../../site/lib/text.ts';
 import type { Figure } from './snapshot.ts';
 
 /** A browser-like identity; Scholar answers a bare script UA with a CAPTCHA. */
@@ -69,7 +70,7 @@ function decodeEntities(text: string): string {
 }
 
 function textOf(html: string): string {
-  return decodeEntities(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+  return decodeEntities(stripHtml(html)).replace(/\s+/g, ' ').trim();
 }
 
 /** The `right:<n>px` of an inline style, used to line the histogram bars up with their labels. */
