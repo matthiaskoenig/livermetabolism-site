@@ -42,7 +42,7 @@ test('footer states the build version and commit', async ({ page }) => {
   const footer = page.locator('footer.footer .footer-legal');
   const versionLink = footer.locator('a', { hasText: /^v\d+\.\d+\.\d+$/ });
   await expect(versionLink).toHaveText(`v${version}`);
-  await expect(versionLink).toHaveAttribute('href', new RegExp(`/releases/tag/${version.replace(/\./g, '\\.')}$`));
+  await expect(versionLink).toHaveAttribute('href', new RegExp(`/releases/tag/${version.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}$`));
   // the commit is a short SHA, or 'unknown' where the build had no git
   const commit = footer.locator('a.footer-version').last();
   const sha = (await commit.innerText()).trim();

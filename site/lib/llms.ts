@@ -56,7 +56,7 @@ import type { TFn } from './i18n/catalog';
 import { DEFAULT_LOCALE, type Locale } from './i18n/locales';
 import { fundingAmount } from './funding';
 import { sitePages } from './sitePages';
-import { truncateWords } from './text';
+import { stripHtml, truncateWords } from './text';
 import type { Entry, TagInfo } from './views';
 import type * as S from './schemas';
 
@@ -106,7 +106,7 @@ function absolute({ site, base }: Deploy, locale: Locale = DEFAULT_LOCALE): Abs 
   return (path) => root + prefix + path.replace(/^\/+/, '');
 }
 
-const escapeLinkText = (s: string) => s.replace(/[[\]]/g, '\\$&');
+const escapeLinkText = (s: string) => s.replace(/[\\[\]]/g, '\\$&');
 const collapse = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 /**
@@ -121,11 +121,11 @@ export function plainText(html: string, abs: Abs, { links = true }: { links?: bo
   const withLinks = html
     .replace(/<sup\b[^>]*>[\s\S]*?<\/sup>/gi, '')
     .replace(/<a\b[^>]*?\bhref\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi, (_m, _q, href: string, inner: string) => {
-      const text = collapse(inner.replace(/<[^>]*>/g, ''));
+      const text = collapse(stripHtml(inner));
       const target = /^https?:\/\//i.test(href) ? href : /^\/(?!\/)/.test(href) ? abs(href) : null;
       return links && target && text ? `[${escapeLinkText(text)}](${target})` : text;
     });
-  return collapse(withLinks.replace(/<br\s*\/?>|<\/(?:p|li|ul|ol|div)>/gi, ' ').replace(/<[^>]*>/g, ''));
+  return collapse(stripHtml(withLinks.replace(/<br\s*\/?>|<\/(?:p|li|ul|ol|div)>/gi, ' ')));
 }
 
 /** A sentence ending in punctuation, so notes can be joined without "..". */

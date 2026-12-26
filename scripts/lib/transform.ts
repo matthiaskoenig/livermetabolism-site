@@ -6,6 +6,7 @@
  */
 import type { ReleaseEntry, RepoEntry, Snapshot } from '../../site/lib/githubSchema.ts';
 import type { ApiCommit, ApiCommitActivity, ApiRelease, ApiRepo } from './github-client.ts';
+import { removeAll } from '../../site/lib/text.ts';
 import { sum, type Figure } from './snapshot.ts';
 
 /** Everything fetched for one repository, keyed by its name in `data/software.yml`. */
@@ -30,10 +31,8 @@ const LIST_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+/;
 
 /** Markdown inline syntax to plain text: images out, link text kept, markers dropped. */
 function stripInline(text: string): string {
-  return text
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, '')
+  const linkText = text.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+  return removeAll(linkText, /<[^>]+>/g)
     .replace(/`+/g, '')
     // Emphasis markers only where markdown would treat them as such, so that
     // identifiers like `create_model` survive intact.

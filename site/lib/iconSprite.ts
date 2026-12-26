@@ -1,4 +1,5 @@
 import { iconNames } from './icons';
+import { removeAll } from './text';
 
 // Vite bundles the SVG sources at build time; eager so iconSprite() can run
 // synchronously in IconSprite.astro. This is the only module that pulls the
@@ -13,7 +14,7 @@ for (const [path, raw] of Object.entries(files)) {
 }
 
 function toSymbol(name: string, raw: string): string {
-  const cleaned = raw.replace(/<!--[\s\S]*?-->/g, '');
+  const cleaned = removeAll(raw, /<!--[\s\S]*?-->/g);
   const viewBox = cleaned.match(/viewBox="([^"]*)"/)?.[1] ?? '0 0 512 512';
   const inner = cleaned.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/)?.[1]?.trim() ?? '';
   return `<symbol id="icon-${name}" viewBox="${viewBox}">${inner}</symbol>`;

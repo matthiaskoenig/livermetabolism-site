@@ -15,9 +15,24 @@ export function tagSlugs(tags: string[]): string {
   return tags.map(slugify).join('|');
 }
 
-/** Liquid `strip_html`. */
+/**
+ * `s` with every match of `pattern` removed, repeated until nothing matches
+ * any more: one pass can splice a new match together out of what was around
+ * the removed one (`<scr<b>ipt>` -> `<script>`), so a single `replace()` is
+ * not a sanitiser.
+ */
+export function removeAll(s: string, pattern: RegExp): string {
+  let previous: string;
+  do {
+    previous = s;
+    s = s.replace(pattern, '');
+  } while (s !== previous);
+  return s;
+}
+
+/** Liquid `strip_html`: every tag removed, also one that only forms once another is gone. */
 export function stripHtml(s: string): string {
-  return s.replace(/<[^>]*>/g, '');
+  return removeAll(s, /<[^>]*>/g);
 }
 
 /** Liquid `truncatewords: n` (appends "..." only when it cut). */

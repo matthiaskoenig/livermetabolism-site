@@ -2,6 +2,9 @@ import { expect, test } from '@playwright/test';
 
 const modal = 'dialog#detail-modal';
 
+/** A request to Google Tag Manager, decided on the parsed host: a substring test also matches other hosts. */
+const isAnalyticsRequest = (url: string) => new URL(url).hostname === 'www.googletagmanager.com';
+
 /** Open the first trigger of a page and assert the shell shows that entity. */
 async function opensDetail(page: import('@playwright/test').Page, path: string, selector: string, type: string) {
   await page.goto(path);
@@ -280,11 +283,11 @@ test('analytics loads only after consent', async ({ page }) => {
   const ga: string[] = [];
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('request', (r) => { if (r.url().includes('googletagmanager.com')) ga.push(r.url()); });
+  page.on('request', (r) => { if (isAnalyticsRequest(r.url())) ga.push(r.url()); });
   await page.goto('');
   await expect(page.locator('#cookie-consent-banner')).toBeVisible();
   expect(ga).toEqual([]);
-  const gaRequest = page.waitForRequest((r) => r.url().includes('googletagmanager.com'));
+  const gaRequest = page.waitForRequest((r) => isAnalyticsRequest(r.url()));
   await page.locator('#cookie-consent-accept').click();
   await gaRequest;
   expect(ga.length).toBeGreaterThan(0);
