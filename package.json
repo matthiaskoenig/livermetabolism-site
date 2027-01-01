@@ -23,23 +23,23 @@
     "newsletter": "node scripts/newsletter.ts"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/vue": "^7.1.6",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vue": "^7.1.7",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
+    "astro": "^7.5.4",
     "echarts": "^6.1.0",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.2",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.46"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.1",
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.4",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.5"
   },
   "overrides": {
     "js-beautify": {
